@@ -1,0 +1,10 @@
+{% extends 'users/base.html' %}
+
+{% block content %}
+  <h2>Clubs</h2>
+  <ul>
+    {% for club in clubs %}
+      <li><a href="{% url 'club_detail' club.pk %}">{{ club.name }}</a></li>
+    {% endfor %}
+  </ul>
+{% endblock %}

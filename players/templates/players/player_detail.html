@@ -1,0 +1,35 @@
+{% extends 'users/base.html' %}
+
+{% block content %}
+  <h2>{{ player.user.username }}</h2>
+  <p><strong>Batting Style:</strong> {{ player.batting_style }}</p>
+  <p><strong>Bowling Style:</strong> {{ player.bowling_style }}</p>
+
+  <h3>Performances</h3>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Match</th>
+        <th>Runs Scored</th>
+        <th>Strike Rate</th>
+        <th>Wickets Taken</th>
+        <th>Bowling Economy</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for performance in performances %}
+        <tr>
+          <td>{{ performance.match.title }}</td>
+          <td>{{ performance.runs_scored }}</td>
+          <td>{{ performance.strike_rate|floatformat:2 }}</td>
+          <td>{{ performance.wickets_taken }}</td>
+          <td>{{ performance.bowling_economy|floatformat:2 }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if user.is_authenticated and user.playerprofile == player %}
+    <a href="{% url 'playerperformance_create' %}">Add Performance</a>
+  {% endif %}
+{% endblock %}

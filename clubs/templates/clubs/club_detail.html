@@ -1,0 +1,14 @@
+{% extends 'users/base.html' %}
+
+{% block content %}
+  <h2>{{ club.name }}</h2>
+  <p><strong>City:</strong> {{ club.city }}</p>
+  <p><strong>Founded:</strong> {{ club.founded_date }}</p>
+
+  <h3>Players</h3>
+  <ul>
+    {% for player in club.playerprofile_set.all %}
+      <li>{{ player.user.username }}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
