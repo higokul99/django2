@@ -1,0 +1,16 @@
+{% extends 'users/base.html' %}
+
+{% block content %}
+  <h2>Pending Performance Approvals</h2>
+  <ul>
+    {% for performance in performances %}
+      <li>
+        {{ performance.player.user.username }}'s performance in {{ performance.match.title }}
+        <form action="{% url 'approve_performance' performance.id %}" method="post" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Approve</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

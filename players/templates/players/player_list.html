@@ -1,0 +1,10 @@
+{% extends 'users/base.html' %}
+
+{% block content %}
+  <h2>Players</h2>
+  <ul>
+    {% for player in players %}
+      <li><a href="{% url 'player_detail' player.pk %}">{{ player.user.username }}</a></li>
+    {% endfor %}
+  </ul>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'users/base.html' %}
+
+{% block content %}
+  <h2>Dashboard</h2>
+  <p>Welcome, {{ user.username }}!</p>
+  <p>Your role is: {{ user.user_type|default:"Superuser" }}</p>
+
+  {% if user.user_type == 'PLAYER' %}
+    <p>Here you can view your performance stats.</p>
+    <a href="{% url 'player_list' %}">View Players</a>
+  {% elif user.user_type == 'CLUB_OWNER' %}
+    <p>Here you can manage your club and approve player requests.</p>
+    <a href="{% url 'membership_requests' %}">Approve Memberships</a>
+    <a href="{% url 'club_performance_approval' %}">Approve Performances</a>
+  {% elif user.user_type == 'ORGANISER' %}
+    <p>Here you can manage your tournaments and verify match data.</p>
+    <a href="{% url 'organiser_performance_verification' %}">Verify Performances</a>
+  {% elif user.user_type == 'ADMIN' or user.is_superuser %}
+    <p>You have full administrative access.</p>
+  {% endif %}
+{% endblock %}

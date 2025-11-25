@@ -1,0 +1,16 @@
+{% extends 'users/base.html' %}
+
+{% block content %}
+  <h2>Pending Performance Verifications</h2>
+  <ul>
+    {% for performance in performances %}
+      <li>
+        {{ performance.player.user.username }}'s performance in {{ performance.match.title }}
+        <form action="{% url 'verify_performance' performance.id %}" method="post" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Verify</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}
